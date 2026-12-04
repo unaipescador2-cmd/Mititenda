@@ -3032,3 +3032,37 @@ select:focus-visible {
     font-size: 14px;
   }
 }
+
+.catalog-search {
+  display: block;
+  margin: 14px 0 18px;
+}
+
+.catalog-search input {
+  display: block;
+  width: min(100%, 420px);
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid #cfd4d1;
+  border-radius: 8px;
+  background: #fff;
+  color: #292e2b;
+  font: inherit;
+  font-size: 13px;
+}
+
+.catalog-search input::placeholder {
+  color: #737a76;
+}
+
+.catalog-search input:focus {
+  border-color: #737b76;
+  outline: 2px solid rgba(107, 115, 109, 0.18);
+  outline-offset: 2px;
+}
+
+@media (max-width: 620px) {
+  .catalog-search input {
+    width: 100%;
+  }
+}

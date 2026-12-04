@@ -205,6 +205,12 @@ const fechaHora = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyl
 const $ = (id) => document.getElementById(id);
 const esc = (t) =>
   String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const normalizarBusqueda = (texto) =>
+  String(texto ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
 const centimos = (euros) => Math.round(euros * 100); // evita errores de decimales al sumar
 
 const estado = {
@@ -214,6 +220,7 @@ const estado = {
   clienteId: null,
   lineas: [],              // carrito: [{ producto_id, cantidad }]
   categoriaActiva: null,   // null = Todos
+  busqueda: '',
   vista: 'tienda',         // 'tienda' | 'pedidos'
   pedidos: [],
   pedidosOk: false,        // false si no se pudieron cargar (no es lo mismo que «sin pedidos»)
@@ -339,11 +346,16 @@ function rutaImagenProducto(producto) {
 }
 
 function pintarProductos() {
+  const termino = normalizarBusqueda(estado.busqueda);
   const visibles = estado.productos.filter(
-    (p) => estado.categoriaActiva === null || p.categoria_id === estado.categoriaActiva
+    (p) =>
+      (estado.categoriaActiva === null || p.categoria_id === estado.categoriaActiva) &&
+      (!termino || normalizarBusqueda(`${p.nombre} ${p.descripcion}`).includes(termino))
   );
   if (!visibles.length) {
-    $('productos').innerHTML = '<p class="empty-products">No hay productos en esta categoría.</p>';
+    $('productos').innerHTML = termino
+      ? '<p class="empty-products">No encontramos productos con esa búsqueda.</p>'
+      : '<p class="empty-products">No hay productos en esta categoría.</p>';
     return;
   }
   const comprados = productosComprados();
@@ -769,6 +781,11 @@ async function iniciar() {
 }
 
 /* ---------- Eventos ---------- */
+
+$('busqueda-productos').addEventListener('input', () => {
+  estado.busqueda = $('busqueda-productos').value;
+  pintarProductos();
+});
 
 document.addEventListener('click', (evento) => {
   const boton = evento.target.closest('button');
