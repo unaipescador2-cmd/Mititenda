@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1112">
+  <meta name="description" content="Componentes y periféricos para montar el setup que quieres.">
+  <title>MiTienda PC — mejora tu setup</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="topline">
+    <span><i aria-hidden="true"></i> COMPONENTES · PERIFÉRICOS · SETUP</span>
+    <span>Tu próximo upgrade empieza aquí <b aria-hidden="true">↗</b></span>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#catalogo" aria-label="MiTienda PC, ir al catálogo">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name">mi<span>tienda</span><small>PC COMPONENTS</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button type="button" id="nav-tienda" data-vista="tienda" class="nav-control is-active" aria-current="page">Catálogo</button>
+        <button type="button" id="nav-pedidos" data-vista="pedidos" class="nav-control">Mis pedidos</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="customer-picker">
+          <label for="selector-cliente" class="visually-hidden">Selecciona un cliente</label>
+          <select id="selector-cliente" aria-label="Selecciona un cliente"></select>
+        </div>
+        <button type="button" id="boton-carrito" class="cart-shortcut" aria-label="Abrir carrito" aria-expanded="false" aria-controls="cart-overlay">
+          <span class="cart-label">Carrito</span>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div id="avisos" class="notices" aria-live="polite"></div>
+
+    <div id="vista-tienda">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-pip"></span> ARMA · MEJORA · JUEGA</p>
+          <h1 id="hero-title">Tu setup.<br><span>Sin límites.</span></h1>
+          <p class="hero-description">Componentes y periféricos para llevar tu equipo al siguiente nivel.</p>
+          <a class="hero-link" href="#catalogo">Explorar componentes <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-photo" src="imagenes/hero-hardware.jpg" alt="Interior de un ordenador durante el montaje">
+          <span class="hero-photo-label"><span></span> HARDWARE / BUILD</span>
+        </div>
+        <div class="hero-index"><span>01</span> HARDWARE PARA TU PRÓXIMA PARTIDA</div>
+      </section>
+
+      <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <div>
+            <p class="eyebrow"><span class="status-pip"></span> ENCUENTRA TU PIEZA</p>
+            <h2 id="catalog-title">Catálogo<span class="heading-period">.</span></h2>
+          </div>
+          <p class="catalog-subtitle">Elige tus componentes.<br><span>Construye algo increíble.</span></p>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="category-rail" aria-label="Categorías de productos">
+            <p class="rail-label">FILTRAR POR</p>
+            <div id="categorias" class="category-list"></div>
+            <div class="rail-note">
+              <span class="rail-note-icon" aria-hidden="true">+</span>
+              <span>El siguiente nivel de tu equipo está a una pieza de distancia.</span>
+            </div>
+          </aside>
+          <div class="catalog-results">
+            <div class="results-bar">
+              <span><span class="results-dot"></span> PIEZAS SELECCIONADAS</span>
+              <span class="results-code">MT / HARDWARE</span>
+            </div>
+            <div id="productos" class="product-grid"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="vista-pedidos" class="orders-section" hidden aria-labelledby="orders-title">
+      <div class="orders-intro">
+        <p class="eyebrow"><span class="status-pip"></span> HISTORIAL DE COMPRA</p>
+        <h1 id="orders-title">Mis pedidos<span class="heading-period">.</span></h1>
+        <p>Consulta tus compras y repite el pedido de tus componentes favoritos.</p>
+      </div>
+      <div id="pedidos"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#catalogo">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-name">mitienda<small>PC COMPONENTS</small></span>
+    </a>
+    <span>BUILT FOR YOUR NEXT LEVEL <b aria-hidden="true">✳</b></span>
+    <a class="photo-credit" href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Fotos ilustrativas: Pexels</a>
+    <span>© MiTienda PC</span>
+  </footer>
+
+  <div id="cart-overlay" class="cart-overlay" hidden>
+    <button type="button" class="cart-backdrop" data-carrito-cerrar aria-label="Cerrar carrito"></button>
+    <aside id="carrito" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow"><span class="status-pip"></span> TU BUILD</p>
+          <h2 id="cart-title">Carrito<span class="heading-period">.</span></h2>
+        </div>
+        <button type="button" class="drawer-close" data-carrito-cerrar aria-label="Cerrar carrito">×</button>
+      </div>
+      <div id="lineas" class="cart-lines" aria-live="polite"></div>
+      <div class="cart-summary">
+        <div class="summary-label"><span>Subtotal</span><span id="total">0,00 €</span></div>
+        <p class="shipping-note"><span aria-hidden="true">✳</span> Componentes listos para tu próximo upgrade.</p>
+        <button id="boton-comprar" class="checkout-button" type="button">
+          Confirmar pedido <span aria-hidden="true">→</span>
+        </button>
+        <p class="secure-note"><span aria-hidden="true">✓</span> Compra segura</p>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="aviso-stock" class="order-dialog" aria-labelledby="aviso-stock-titulo">
+    <div class="confirmation-mark" aria-hidden="true"><span>✓</span></div>
+    <p class="eyebrow"><span class="status-pip"></span> STOCK COMPLETO</p>
+    <h2 id="aviso-stock-titulo">Has llegado al límite disponible</h2>
+    <p id="aviso-stock-mensaje" class="confirmation-copy"></p>
+    <form method="dialog">
+      <button type="submit" class="confirmation-button">Entendido <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="confirmacion-pedido" class="order-dialog" aria-labelledby="confirmacion-titulo">
+    <div class="confirmation-mark" aria-hidden="true"><span>✓</span></div>
+    <p class="eyebrow"><span class="status-pip"></span> PEDIDO CONFIRMADO</p>
+    <h2 id="confirmacion-titulo">¡Listo para el siguiente nivel!</h2>
+    <p class="confirmation-copy">Tu pedido se ha realizado correctamente. Ya puedes consultarlo en <strong>Mis pedidos</strong>.</p>
+    <p id="pedido-confirmado-id" class="confirmation-reference"></p>
+    <form method="dialog">
+      <button type="submit" class="confirmation-button">Entendido <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
